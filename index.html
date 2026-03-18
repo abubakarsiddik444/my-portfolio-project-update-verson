@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mir Hasnain — Web Developer & Freelancer</title>
+<link rel="shortcut icon" href="./assets/mh.png" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ── RESET & BASE ──────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f8fafc;color:#1e293b;overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ── VARIABLES ─────────────────────────────────────── */
+:root{
+  --green:#10b981;
+  --green-dark:#059669;
+  --green-light:#d1fae5;
+  --blue:#3b82f6;
+  --bg:#f8fafc;
+  --white:#ffffff;
+  --gray-50:#f9fafb;
+  --gray-100:#f3f4f6;
+  --gray-200:#e5e7eb;
+  --gray-400:#9ca3af;
+  --gray-500:#6b7280;
+  --gray-700:#374151;
+  --gray-800:#1f2937;
+  --grad:linear-gradient(135deg,#10b981,#3b82f6);
+}
+
+/* ── UTILITIES ─────────────────────────────────────── */
+.container{max-width:1152px;margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── SCROLL REVEAL ─────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.revealed{opacity:1;transform:none}
+.d1{transition-delay:.08s}
+.d2{transition-delay:.16s}
+.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}
+.d5{transition-delay:.40s}
+
+/* ── SKILL BAR ─────────────────────────────────────── */
+.sbar{height:100%;width:0%;border-radius:99px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* ── NAVBAR ────────────────────────────────────────── */
+#main-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:64px;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  transition:box-shadow .3s;
+}
+.nav-inner{height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-logo img{width:36px;height:36px;border-radius:50%;object-fit:contain}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-a{font-size:.875rem;font-weight:500;color:var(--gray-500);padding:8px 15px;border-radius:10px;transition:color .2s,background .2s;position:relative}
+.nav-a:hover{color:var(--green);background:#f0fdf4}
+/* Active state + green dot */
+.nav-a.nav-active{color:var(--green);font-weight:700}
+.nav-a.nav-active::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;background:var(--green);border-radius:50%}
+.nav-btn{margin-left:6px;background:var(--green);color:#fff;padding:9px 20px;border-radius:10px;font-size:.875rem;font-weight:600;transition:background .2s,transform .2s}
+.nav-btn:hover{background:var(--green-dark);transform:translateY(-1px)}
+/* Hamburger */
+.hbtn{display:none;flex-direction:column;justify-content:center;gap:5px;padding:8px;background:none;border:none;cursor:pointer}
+.hbar{display:block;width:22px;height:2px;background:var(--gray-700);border-radius:99px;transition:transform .3s,opacity .3s}
+/* Mobile menu */
+#mobile-menu{
+  display:none;flex-direction:column;gap:4px;
+  position:fixed;top:64px;left:0;right:0;z-index:99;
+  background:#fff;border-bottom:1px solid var(--gray-200);
+  padding:12px 20px 16px;box-shadow:0 8px 32px rgba(0,0,0,0.08);
+}
+#mobile-menu .nav-a{display:block;padding:12px 16px;border-radius:10px;font-size:1rem}
+#mobile-menu .nav-btn{display:block;text-align:center;margin-top:4px;padding:12px;border-radius:10px}
+
+/* ── HERO ──────────────────────────────────────────── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:80px 0 60px;
+  position:relative;overflow:hidden;
+  background:#f8fafc;
+}
+/* Animated glows */
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:glowFloat 8s ease-in-out infinite}
+.g1{width:500px;height:500px;background:rgba(16,185,129,.13);top:-120px;left:-180px;animation-delay:0s}
+.g2{width:420px;height:420px;background:rgba(59,130,246,.1);bottom:-80px;right:-140px;animation-delay:3s}
+.g3{width:280px;height:280px;background:rgba(245,158,11,.07);top:35%;left:42%;animation-delay:1.5s}
+@keyframes glowFloat{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(24px,-28px) scale(1.05)}70%{transform:translate(-18px,16px) scale(.97)}}
+
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#f0fdf4;border:1px solid #a7f3d0;color:var(--green);font-size:.78rem;font-weight:700;padding:7px 16px;border-radius:99px;margin-bottom:28px}
+.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.65)}}
+.hero h1{font-size:clamp(2.8rem,5vw,4.8rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:22px}
+.hero-desc{font-size:1.1rem;color:var(--gray-500);font-weight:300;max-width:500px;margin-bottom:38px;line-height:1.75}
+.hero-desc strong{color:var(--gray-700);font-weight:500}
+.btn-green{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:600;padding:14px 28px;border-radius:14px;font-size:.93rem;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 4px 24px rgba(16,185,129,.28)}
+.btn-green:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 32px rgba(16,185,129,.38)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--gray-700);font-weight:600;padding:14px 28px;border-radius:14px;font-size:.93rem;border:1.5px solid var(--gray-200);transition:border-color .2s,transform .2s,background .2s}
+.btn-outline:hover{border-color:var(--green);background:#f0fdf4;transform:translateY(-2px)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:52px}
+.hero-stats{display:flex;gap:40px;padding-top:36px;border-top:1px solid var(--gray-200)}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:.72rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+/* Floating skill cards */
+.cards-area{position:relative;height:420px}
+.fcard{position:absolute;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.09);border:1px solid var(--gray-100);padding:18px 20px;width:210px;animation:cardBob 5s ease-in-out infinite}
+.fcard:nth-child(1){top:8%;right:5%;animation-delay:0s}
+.fcard:nth-child(2){top:40%;left:5%;animation-delay:1.8s}
+.fcard:nth-child(3){bottom:5%;right:12%;animation-delay:.9s}
+@keyframes cardBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fcard-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:12px}
+.fcard-name{font-size:.85rem;font-weight:600;color:var(--gray-700);margin-bottom:10px}
+.fbar-wrap{height:7px;background:var(--gray-100);border-radius:99px;overflow:hidden}
+.fbar{height:100%;border-radius:99px}
+.fbar-pct{font-size:.7rem;color:var(--gray-400);text-align:right;margin-top:4px}
+
+/* ── SECTION BASE ──────────────────────────────────── */
+.section{padding:96px 0}
+.section-alt{background:#fff}
+.section-tag{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.section-tag::before{content:'';display:block;width:18px;height:2px;background:var(--green);flex-shrink:0}
+.section-title{font-size:clamp(2rem,3.5vw,3rem);font-weight:800;letter-spacing:-.02em;color:var(--gray-800);margin-bottom:12px}
+.section-sub{font-size:1rem;color:var(--gray-400);font-weight:300;max-width:480px;margin-bottom:56px}
+
+/* ── ABOUT ─────────────────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.13);object-fit:cover;max-height:480px}
+.about-badge{position:absolute;bottom:-18px;right:-18px;background:#fff;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.10);padding:18px 22px;border:1px solid var(--gray-100)}
+.about-badge .num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.about-badge .lbl{font-size:.72rem;color:var(--gray-400);margin-top:2px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:60px}
+.astat{border-radius:14px;padding:16px;text-align:center}
+.astat .n{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800}
+.astat .l{font-size:.7rem;color:var(--gray-400);margin-top:3px}
+.about-text p{color:var(--gray-500);font-weight:300;font-size:.97rem;line-height:1.8;margin-bottom:16px}
+.about-text p span.hl{font-weight:500;color:var(--gray-700)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:10px;font-size:.82rem;font-weight:600;border:1px solid}
+
+
+
+/* Modal */
+.modal{background:rgba(0,0,0,.4);max-width:100%;max-height:100%;position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:200;border:none;padding:20px}
+.modal[open]{display:flex}
+.modal-box{background:#fff;border-radius:24px;padding:32px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.16)}
+.modal-close{width:100%;margin-top:20px;background:var(--gray-800);color:#fff;border:none;border-radius:12px;padding:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer}
+.modal-close:hover{background:#111827}
+
+
+
+/* ── EDUCATION ─────────────────────────────────────── */
+.edu-list{display:flex;flex-direction:column;gap:16px;max-width:700px}
+.edu-card{display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:18px;padding:22px 24px;border:1.5px solid var(--gray-100);transition:border-color .25s,transform .25s}
+.edu-card:hover{border-color:#a7f3d0;transform:translateX(4px)}
+.edu-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.edu-title{font-family:'Syne',sans-serif;font-weight:700;color:var(--gray-800);font-size:1rem;margin-bottom:4px}
+.edu-sub{font-size:.85rem;color:var(--gray-400)}
+.edu-badge{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 10px;border-radius:99px;margin-top:8px}
+
+/* ── SKILLS ────────────────────────────────────────── */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sk-card{background:#fff;border-radius:20px;padding:28px;border:1.5px solid var(--gray-100);position:relative;overflow:hidden;transition:transform .28s,box-shadow .28s,border-color .28s}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.sk-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.09);border-color:var(--gray-200)}
+.sk-card:hover::before{transform:scaleX(1)}
+.sk-card.c-html::before{background:linear-gradient(90deg,#e44d26,#f06529)}
+.sk-card.c-css::before{background:linear-gradient(90deg,#264de4,#2965f1)}
+.sk-card.c-tw::before{background:linear-gradient(90deg,#06b6d4,#38bdf8)}
+.sk-card.c-js::before{background:linear-gradient(90deg,#c9a800,#f7df1e)}
+.sk-card.c-react::before{background:linear-gradient(90deg,#00b4d8,#61dafb)}
+.sk-card.c-fl::before{background:linear-gradient(90deg,#10b981,#34d399)}
+.sk-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px}
+.sk-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--gray-800);margin-bottom:8px}
+.sk-desc{font-size:.84rem;color:var(--gray-400);line-height:1.65;margin-bottom:20px}
+.sk-track{height:7px;background:var(--gray-100);border-radius:99px;overflow:hidden}
+.sk-footer{display:flex;justify-content:space-between;font-size:.72rem;color:var(--gray-400);margin-top:8px}
+
+/* ── PROJECTS ──────────────────────────────────────── */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj-card{background:#fff;border-radius:20px;overflow:hidden;border:1.5px solid var(--gray-100);transition:transform .28s,box-shadow .28s}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.09)}
+.proj-img{height:180px;overflow:hidden;position:relative}
+.proj-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.proj-card:hover .proj-img img{transform:scale(1.06)}
+.proj-tags{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.ptag{font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:99px}
+.proj-body{padding:20px}
+.proj-name{font-family:'Syne',sans-serif;font-weight:700;color:var(--gray-800);font-size:.98rem;margin-bottom:6px}
+.proj-desc{font-size:.83rem;color:var(--gray-400);line-height:1.6}
+.proj-cta{background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1.5px solid #a7f3d0;border-radius:20px;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+
+/* ── TRAVELS ───────────────────────────────────────── */
+.travel-row1{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.travel-row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.tcard{position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(0,0,0,.04);transition:transform .3s,box-shadow .3s}
+.tcard:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(0,0,0,.14)}
+.tcard img{width:100%;height:100%;object-fit:cover;transition:transform .55s;display:block}
+.tcard:hover img{transform:scale(1.07)}
+.tcard-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.tcard-tag{font-size:.67rem;font-weight:700;color:#6ee7b7;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.tcard-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:3px}
+.tcard-desc{font-size:.78rem;color:rgba(255,255,255,.68)}
+
+/* ── WANT TO WORK WITH ME ──────────────────────────── */
+.cta-section{background:linear-gradient(135deg,#10b981 0%,#0ea5e9 100%);padding:96px 0;text-align:center}
+.cta-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.75rem;font-weight:700;padding:6px 16px;border-radius:99px;margin-bottom:28px}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:#fff;margin-bottom:16px}
+.cta-sub{color:rgba(255,255,255,.8);font-size:1.05rem;font-weight:300;max-width:520px;margin:0 auto 40px}
+.cta-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--green-dark);font-weight:700;padding:14px 30px;border-radius:14px;font-size:.93rem;transition:background .2s,transform .2s;box-shadow:0 4px 24px rgba(0,0,0,.12)}
+.btn-white:hover{background:#f0fdf4;transform:translateY(-2px)}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;padding:14px 30px;border-radius:14px;font-size:.93rem;transition:background .2s,transform .2s;box-shadow:0 4px 24px rgba(0,0,0,.12)}
+.btn-wa:hover{background:#1ebe5d;transform:translateY(-2px)}
+
+/* ── FOOTER ─────────────────────────────────────────── */
+footer{background:#fff;border-top:1px solid var(--gray-100);padding:40px 0}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.foot-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.foot-copy{font-size:.8rem;color:var(--gray-400)}
+.foot-socials{display:flex;gap:10px}
+.fsoc{width:36px;height:36px;border-radius:10px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--gray-500);transition:background .2s,color .2s,transform .2s}
+.fsoc:hover{background:var(--green-light);color:var(--green);transform:translateY(-2px)}
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .cards-area{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hbtn{display:flex}
+  .section{padding:64px 0}
+  .skills-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .travel-row1,.travel-row2{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+  .foot-inner{flex-direction:column;text-align:center}
+  .about-stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){
+  .about-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav id="main-nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="./assets/mh.png" alt="MH"/>
+      MIR HASNAIN
+    </a>
+    <div class="nav-links">
+      <a href="index.html"   class="nav-a">Home</a>
+      <a href="about.html"   class="nav-a">About</a>
+      <a href="skills.html"  class="nav-a">Skills</a>
+      <a href="travel.html"  class="nav-a">Travel</a>
+      <a href="contact.html" class="nav-a nav-btn">Contact</a>
+    </div>
+    <button class="hbtn" id="menu-btn" aria-label="Menu">
+      <span class="hbar"></span>
+      <span class="hbar"></span>
+      <span class="hbar"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu">
+  <a href="index.html"   class="nav-a">Home</a>
+  <a href="about.html"   class="nav-a">About</a>
+  <a href="skills.html"  class="nav-a">Skills</a>
+  <a href="travel.html"  class="nav-a">Travel</a>
+  <a href="contact.html" class="nav-a nav-btn" style="text-align:center">Contact</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge reveal">
+          <span class="pulse"></span>
+          Available for freelance projects
+        </div>
+        <h1 class="reveal d1">
+          Hi, I'm<br/>
+          <span class="grad-text">Mir Hasnain</span>
+        </h1>
+        <p class="hero-desc reveal d2">
+          <strong>Web Developer</strong> &amp; <strong>Freelancer</strong> from <strong>Dhaka, Bangladesh</strong> — crafting modern, responsive websites that make a real impact.
+        </p>
+        <div class="hero-btns reveal d3">
+          <a href="contact.html" class="btn-green"><i class="fa-solid fa-paper-plane"></i> Hire Me</a>
+          <a href="#skills"      class="btn-outline"><i class="fa-solid fa-code" style="color:var(--green)"></i> View Skills</a>
+        </div>
+        <div class="hero-stats reveal d4">
+          <div><div class="stat-num">5+</div><div class="stat-lbl">Technologies</div></div>
+          <div><div class="stat-num">10+</div><div class="stat-lbl">Projects Built</div></div>
+          <div><div class="stat-num">100%</div><div class="stat-lbl">Dedication</div></div>
+        </div>
+      </div>
+
+      <!-- Floating skill cards -->
+      <div class="cards-area">
+        <div class="fcard" style="transform:rotate(3deg)">
+          <div class="fcard-icon" style="background:#fff4f0"><i class="fa-brands fa-html5" style="color:#e44d26"></i></div>
+          <div class="fcard-name">HTML5</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:90%;background:#e44d26"></div></div>
+          <div class="fbar-pct">90%</div>
+        </div>
+        <div class="fcard" style="transform:rotate(-2.5deg)">
+          <div class="fcard-icon" style="background:#fffce0"><i class="fa-brands fa-js" style="color:#c9a800"></i></div>
+          <div class="fcard-name">JavaScript</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:70%;background:#f0c000"></div></div>
+          <div class="fbar-pct">70%</div>
+        </div>
+        <div class="fcard" style="transform:rotate(2deg)">
+          <div class="fcard-icon" style="background:#f0faff"><i class="fa-brands fa-react" style="color:#61dafb"></i></div>
+          <div class="fcard-name">React <span style="font-size:.72rem;color:#9ca3af;font-weight:400">Learning</span></div>
+          <div class="fbar-wrap"><div class="fbar" style="width:50%;background:#00b4d8"></div></div>
+          <div class="fbar-pct">50%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?w=700&q=80" alt="Mir Hasnain" class="about-img"/>
+          <div class="about-badge">
+            <div class="num">10+</div>
+            <div class="lbl">Projects Completed</div>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="astat" style="background:#f0fdf4;border:1px solid #bbf7d0">
+            <div class="n" style="color:#10b981">5+</div>
+            <div class="l">Technologies</div>
+          </div>
+          <div class="astat" style="background:#eff6ff;border:1px solid #bfdbfe">
+            <div class="n" style="color:#3b82f6">10+</div>
+            <div class="l">Projects</div>
+          </div>
+          <div class="astat" style="background:#fffbeb;border:1px solid #fde68a">
+            <div class="n" style="color:#f59e0b">2021</div>
+            <div class="l">Started</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag reveal">About Me</div>
+        <h2 class="section-title reveal">Hello, I'm<br/><span class="grad-text">Mir Hasnain</span></h2>
+        <div class="about-text">
+          <p class="reveal d1">I'm a passionate <span class="hl">Freelancer and Web Developer</span> from <span class="hl" style="color:#10b981">Bhola, Bangladesh</span>, currently living in <span class="hl" style="color:#3b82f6">Dhaka</span>. I love creating modern, responsive websites that help businesses build their online presence.</p>
+          <p class="reveal d2">My journey started with curiosity — I began learning <span class="hl" style="color:#e44d26">HTML</span>, <span class="hl" style="color:#264de4">CSS</span>, <span class="hl" style="color:#c9a800">JavaScript</span>, <span class="hl" style="color:#06b6d4">Tailwind CSS</span>, and now I'm exploring <span class="hl" style="color:#00b4d8">React</span>.</p>
+          <p class="reveal d3">Outside coding I love <span class="hl" style="color:#10b981">traveling and exploring nature</span> — beaches, hills and lakes give me fresh inspiration and ideas.</p>
+        </div>
+        <!-- <div class="chips reveal d4">  -->
+          <div class="chips reveal d5">
+          <button class="chip" onclick="openSkillModal('html')"        style="background:#fff4f0;color:#e44d26;border-color:#fecaca"><i class="fa-brands fa-html5"></i> HTML5</button>
+          <button class="chip" onclick="openSkillModal('css')"         style="background:#f4f6ff;color:#264de4;border-color:#bfdbfe"><i class="fa-brands fa-css3-alt"></i> CSS3</button>
+          <button class="chip" onclick="openSkillModal('tailwind')"    style="background:#f0fcff;color:#06b6d4;border-color:#a5f3fc"><i class="fa-solid fa-wind"></i> Tailwind</button>
+          <button class="chip" onclick="openSkillModal('js')"          style="background:#fffce0;color:#c9a800;border-color:#fde68a"><i class="fa-brands fa-js"></i> JavaScript</button>
+          <button class="chip" onclick="openSkillModal('react')"       style="background:#f0faff;color:#00b4d8;border-color:#bae6fd"><i class="fa-brands fa-react"></i> React</button>
+          <button class="chip" onclick="openSkillModal('freelancing')" style="background:#f0fdf4;color:#10b981;border-color:#a7f3d0"><i class="fa-solid fa-laptop-code"></i> Freelancing</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EDUCATION ══════════ -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-tag reveal">Education</div>
+    <h2 class="section-title reveal">Academic Journey</h2>
+    <p class="section-sub reveal">Continuous learning — in classrooms and beyond.</p>
+    <div class="edu-list">
+      <div class="edu-card reveal">
+        <div class="edu-dot" style="background:#10b981;box-shadow:0 0 0 4px #d1fae5"></div>
+        <div>
+          <div class="edu-title">Bachelor of Business Studies (BBS)</div>
+          <div class="edu-sub">National University, Dhaka</div>
+          <span class="edu-badge" style="background:#f0fdf4;color:#10b981;border:1px solid #a7f3d0">Currently Studying</span>
+        </div>
+      </div>
+      <div class="edu-card reveal d1">
+        <div class="edu-dot" style="background:#3b82f6;box-shadow:0 0 0 4px #dbeafe"></div>
+        <div>
+          <div class="edu-title">Higher Secondary Certificate (HSC)</div>
+          <div class="edu-sub">Hatimara College, Dhaka · 2023</div>
+          <span class="edu-badge" style="background:#eff6ff;color:#3b82f6;border:1px solid #bfdbfe">Completed</span>
+        </div>
+      </div>
+      <div class="edu-card reveal d2">
+        <div class="edu-dot" style="background:#f59e0b;box-shadow:0 0 0 4px #fef3c7"></div>
+        <div>
+          <div class="edu-title">Secondary School Certificate (SSC)</div>
+          <div class="edu-sub">Nizam Uddin High School, Bhola · 2021</div>
+          <span class="edu-badge" style="background:#fffbeb;color:#f59e0b;border:1px solid #fde68a">Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SKILLS ══════════ -->
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="section-tag reveal">Skills</div>
+    <h2 class="section-title reveal">My Skills</h2>
+    <p class="section-sub reveal">A growing toolkit of modern web technologies — learning and improving every day.</p>
+    <div class="skills-grid">
+
+      <div class="sk-card c-html reveal">
+        <div class="sk-icon" style="background:#fff4f0"><i class="fa-brands fa-html5" style="color:#e44d26"></i></div>
+        <div class="sk-name">HTML5</div>
+        <div class="sk-desc">Semantic, structured, accessible web pages using modern standards.</div>
+        <div class="sk-track"><div class="sbar" style="background:#e44d26" data-w="90%"></div></div>
+        <div class="sk-footer"><span>Proficiency</span><span style="color:#e44d26;font-weight:700">90%</span></div>
+      </div>
+
+      <div class="sk-card c-css reveal d1">
+        <div class="sk-icon" style="background:#f4f6ff"><i class="fa-brands fa-css3-alt" style="color:#264de4"></i></div>
+        <div class="sk-name">CSS3</div>
+        <div class="sk-desc">Responsive layouts, animations and modern UI styling.</div>
+        <div class="sk-track"><div class="sbar" style="background:#264de4" data-w="85%"></div></div>
+        <div class="sk-footer"><span>Proficiency</span><span style="color:#264de4;font-weight:700">85%</span></div>
+      </div>
+
+      <div class="sk-card c-tw reveal d2">
+        <div class="sk-icon" style="background:#f0fcff"><i class="fa-solid fa-wind" style="color:#06b6d4"></i></div>
+        <div class="sk-name">Tailwind CSS</div>
+        <div class="sk-desc">Utility-first CSS for fast, consistent and beautiful UI.</div>
+        <div class="sk-track"><div class="sbar" style="background:#06b6d4" data-w="80%"></div></div>
+        <div class="sk-footer"><span>Proficiency</span><span style="color:#06b6d4;font-weight:700">80%</span></div>
+      </div>
+
+      <div class="sk-card c-js reveal d3">
+        <div class="sk-icon" style="background:#fffce0"><i class="fa-brands fa-js" style="color:#c9a800"></i></div>
+        <div class="sk-name">JavaScript</div>
+        <div class="sk-desc">Dynamic interactivity and logic with modern ES6+ features.</div>
+        <div class="sk-track"><div class="sbar" style="background:#f0c000" data-w="70%"></div></div>
+        <div class="sk-footer"><span>Proficiency</span><span style="color:#c9a800;font-weight:700">70%</span></div>
+      </div>
+
+      <div class="sk-card c-react reveal d4">
+        <div class="sk-icon" style="background:#f0faff"><i class="fa-brands fa-react" style="color:#00b4d8"></i></div>
+        <div class="sk-name">React <span style="font-size:.8rem;color:#9ca3af;font-weight:400">— Learning</span></div>
+        <div class="sk-desc">Component-based modern front-end development.</div>
+        <div class="sk-track"><div class="sbar" style="background:#00b4d8" data-w="50%"></div></div>
+        <div class="sk-footer"><span>Proficiency</span><span style="color:#00b4d8;font-weight:700">50%</span></div>
+      </div>
+
+      <div class="sk-card c-fl reveal d5">
+        <div class="sk-icon" style="background:#f0fdf4"><i class="fa-solid fa-laptop-code" style="color:#10b981"></i></div>
+        <div class="sk-name">Freelancing</div>
+        <div class="sk-desc">Client projects with quality code and on-time delivery.</div>
+        <div class="sk-track"><div class="sbar" style="background:#10b981" data-w="75%"></div></div>
+        <div class="sk-footer"><span>Proficiency</span><span style="color:#10b981;font-weight:700">75%</span></div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:36px" class="reveal">
+      <a href="skills.html" style="color:var(--green);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:6px">
+        See full skills page <i class="fa-solid fa-arrow-right" style="font-size:.75rem"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROJECTS ══════════ -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-tag reveal">Projects</div>
+    <h2 class="section-title reveal">Projects &amp; Freelance Work</h2>
+    <p class="section-sub reveal">Websites and projects I've built for learning and for clients.</p>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-img">
+          <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80" alt="Portfolio"/>
+          <div class="proj-tags">
+            <span class="ptag" style="background:#f0fdf4;color:#10b981">HTML</span>
+            <span class="ptag" style="background:#f0fcff;color:#06b6d4">Tailwind</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">Personal Portfolio</div>
+          <div class="proj-desc">A fully responsive personal portfolio website showcasing skills, projects and travel.</div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal d1">
+        <div class="proj-img">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" alt="E-commerce"/>
+          <div class="proj-tags">
+            <span class="ptag" style="background:#fff4f0;color:#e44d26">HTML</span>
+            <span class="ptag" style="background:#fffce0;color:#c9a800">JS</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">E-Commerce Landing Page</div>
+          <div class="proj-desc">A modern landing page for an online shop with product showcase and contact section.</div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal d2">
+        <div class="proj-img">
+          <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80" alt="Business"/>
+          <div class="proj-tags">
+            <span class="ptag" style="background:#f0fcff;color:#06b6d4">Tailwind</span>
+            <span class="ptag" style="background:#eff6ff;color:#3b82f6">DaisyUI</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">Business Website</div>
+          <div class="proj-desc">A client business website — clean, fast and fully mobile-friendly.</div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal d3">
+        <div class="proj-img">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80" alt="Blog"/>
+          <div class="proj-tags">
+            <span class="ptag" style="background:#fff4f0;color:#e44d26">HTML</span>
+            <span class="ptag" style="background:#fffce0;color:#c9a800">JS</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">Blog Platform UI</div>
+          <div class="proj-desc">A clean, minimal blog UI with category filters and reading time estimation.</div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal d4">
+        <div class="proj-img">
+          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80" alt="React"/>
+          <div class="proj-tags">
+            <span class="ptag" style="background:#f0faff;color:#00b4d8">React</span>
+            <span class="ptag" style="background:#f0fcff;color:#06b6d4">Tailwind</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">React UI Practice</div>
+          <div class="proj-desc">React component practice — state management, props and component design.</div>
+        </div>
+      </div>
+
+      <div class="proj-cta reveal d5">
+        <div>
+          <div style="width:52px;height:52px;background:#d1fae5;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px">
+            <i class="fa-solid fa-handshake" style="color:#10b981"></i>
+          </div>
+          <div style="font-family:Syne,sans-serif;font-weight:700;color:#1f2937;font-size:1rem;margin-bottom:8px">Freelance Client Work</div>
+          <p style="font-size:.83rem;color:#6b7280;line-height:1.6;margin-bottom:24px">I take on freelance projects — responsive, modern, tailored to your needs.</p>
+        </div>
+        <a href="contact.html" class="btn-green" style="width:fit-content;font-size:.85rem;padding:11px 22px">
+          <i class="fa-solid fa-paper-plane"></i> Hire Me
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRAVELS ══════════ -->
+<section class="section section-alt" id="travels">
+  <div class="container">
+    <div class="section-tag reveal">Travels</div>
+    <h2 class="section-title reveal">My Travels</h2>
+    <p class="section-sub reveal">I enjoy exploring the beauty of Bangladesh — nature inspires creativity and fresh ideas.</p>
+
+    <div class="travel-row1">
+      <div class="tcard reveal" style="height:320px">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80" alt="Kuakata" loading="lazy"/>
+        <div class="tcard-over">
+          <div class="tcard-tag">Sea Beach</div>
+          <div class="tcard-name">Kuakata Sea Beach</div>
+          <div class="tcard-desc">Where both sunrise and sunset can be seen from the same shore.</div>
+        </div>
+      </div>
+      <div class="tcard reveal d1" style="height:320px">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80" alt="Sitakunda" loading="lazy"/>
+        <div class="tcard-over">
+          <div class="tcard-tag">Hills & Trails</div>
+          <div class="tcard-name">Sitakunda Hill</div>
+          <div class="tcard-desc">Hills, waterfalls and green hiking trails.</div>
+        </div>
+      </div>
+    </div>
+    <div class="travel-row2">
+      <div class="tcard reveal d2" style="height:240px">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=80" alt="Mohamaya" loading="lazy"/>
+        <div class="tcard-over">
+          <div class="tcard-tag">Lake</div>
+          <div class="tcard-name">Mohamaya Lake</div>
+        </div>
+      </div>
+      <div class="tcard reveal d3" style="height:240px">
+        <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=600&q=80" alt="Sea Beach" loading="lazy"/>
+        <div class="tcard-over">
+          <div class="tcard-tag">Ocean</div>
+          <div class="tcard-name">Sea Beach</div>
+        </div>
+      </div>
+      <div class="tcard reveal d4" style="height:240px">
+        <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600&q=80" alt="Hill Fountain" loading="lazy"/>
+        <div class="tcard-over">
+          <div class="tcard-tag">Nature</div>
+          <div class="tcard-name">Hill Fountain</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px" class="reveal">
+      <a href="travel.html" style="color:var(--green);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:6px">
+        See all travel photos <i class="fa-solid fa-arrow-right" style="font-size:.75rem"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WANT TO WORK WITH ME ══════════ -->
+<section class="cta-section" id="hire">
+  <div class="container">
+    <div class="cta-badge reveal"><span class="pulse" style="background:#fff"></span> Open for work</div>
+    <h2 class="cta-title reveal">Want to Work With Me?</h2>
+    <p class="cta-sub reveal">I'm always open to new freelance projects, collaborations and interesting web development work. Whether you need a landing page, full website or something custom — let's talk!</p>
+    <div class="cta-btns reveal d1">
+      <a href="contact.html" class="btn-white"><i class="fa-solid fa-paper-plane"></i> Get in Touch</a>
+      <a href="https://wa.me/8801609038742" target="_blank" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- Skill Modal -->
+<dialog id="skillModal" class="modal">
+  <div class="modal-box">
+    <div id="skillContent"></div>
+    <button class="modal-close" onclick="document.getElementById('skillModal').close()">Close</button>
+  </div>
+</dialog>
+
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <a href="index.html" class="foot-logo">MIR HASNAIN</a>
+      <span class="foot-copy">Freelancer · Web Developer · Traveler &nbsp;|&nbsp; © 2026 All Rights Reserved</span>
+      <div class="foot-socials">
+        <a href="https://www.facebook.com/hasnain.ahamed24"  target="_blank" class="fsoc"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.linkedin.com/in/hasnain-ahamed-4007b5352" target="_blank" class="fsoc"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://x.com/HasnainAhamed14" target="_blank" class="fsoc"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.instagram.com/hasnainahamed24" target="_blank" class="fsoc"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="./script/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About — Mir Hasnain</title>
+<link rel="shortcut icon" href="./assets/mh.png" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f8fafc;color:#1e293b;overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4{font-family:'Syne',sans-serif}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+:root{--green:#10b981;--green-dark:#059669;--grad:linear-gradient(135deg,#10b981,#3b82f6);--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-700:#374151;--gray-800:#1f2937}
+.container{max-width:1152px;margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.revealed{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+/* Nav */
+#main-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;background:rgba(255,255,255,0.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,0.06);transition:box-shadow .3s}
+.nav-inner{height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-logo img{width:36px;height:36px;border-radius:50%;object-fit:contain}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-a{font-size:.875rem;font-weight:500;color:var(--gray-500);padding:8px 15px;border-radius:10px;transition:color .2s,background .2s;position:relative}
+.nav-a:hover{color:var(--green);background:#f0fdf4}
+.nav-a.nav-active{color:var(--green);font-weight:700}
+.nav-a.nav-active::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;background:var(--green);border-radius:50%}
+.nav-btn{margin-left:6px;background:var(--green);color:#fff;padding:9px 20px;border-radius:10px;font-size:.875rem;font-weight:600;transition:background .2s,transform .2s}
+.nav-btn:hover{background:var(--green-dark);transform:translateY(-1px)}
+.hbtn{display:none;flex-direction:column;justify-content:center;gap:5px;padding:8px;background:none;border:none;cursor:pointer}
+.hbar{display:block;width:22px;height:2px;background:var(--gray-700);border-radius:99px;transition:transform .3s,opacity .3s}
+#mobile-menu{display:none;flex-direction:column;gap:4px;position:fixed;top:64px;left:0;right:0;z-index:99;background:#fff;border-bottom:1px solid var(--gray-200);padding:12px 20px 16px;box-shadow:0 8px 32px rgba(0,0,0,0.08)}
+#mobile-menu .nav-a{display:block;padding:12px 16px;border-radius:10px;font-size:1rem}
+#mobile-menu .nav-btn{display:block;text-align:center;margin-top:4px;padding:12px;border-radius:10px}
+/* Page hero */
+.page-hero{padding:110px 0 64px;background:linear-gradient(135deg,#10b981,#14b8a6);color:#fff}
+.hero-badge2{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.75rem;font-weight:700;padding:6px 16px;border-radius:99px;margin-bottom:22px}
+.section{padding:88px 0}
+.section-alt{background:#fff}
+.section-tag{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.section-tag::before{content:'';display:block;width:18px;height:2px;background:var(--green);flex-shrink:0}
+.section-title{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;letter-spacing:-.02em;color:var(--gray-800);margin-bottom:40px}
+/* About grid */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-img{width:100%;border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.13);object-fit:cover;max-height:480px}
+.about-bcard{position:absolute;bottom:-18px;right:-18px;background:#fff;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.10);padding:18px 22px;border:1px solid var(--gray-100)}
+.about-bcard .n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.about-bcard .l{font-size:.72rem;color:var(--gray-400);margin-top:2px}
+.stats3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:58px}
+.s3item{border-radius:14px;padding:16px;text-align:center}
+.s3item .n{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800}
+.s3item .l{font-size:.7rem;color:var(--gray-400);margin-top:3px}
+.ap{color:var(--gray-500);font-weight:300;font-size:.97rem;line-height:1.8;margin-bottom:14px}
+.ap span{font-weight:500;color:var(--gray-700)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:10px;font-size:.82rem;font-weight:600;border:1px solid;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.chip:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+/* Education */
+.edu-list{display:flex;flex-direction:column;gap:16px;max-width:700px}
+.edu-card{display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:18px;padding:22px 24px;border:1.5px solid var(--gray-100);transition:border-color .25s,transform .25s}
+.edu-card:hover{border-color:#a7f3d0;transform:translateX(4px)}
+.edu-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.edu-title{font-family:'Syne',sans-serif;font-weight:700;color:var(--gray-800);font-size:1rem;margin-bottom:4px}
+.edu-sub{font-size:.85rem;color:var(--gray-400)}
+.edu-badge{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 10px;border-radius:99px;margin-top:8px}
+/* Modal */
+.modal{background:rgba(0,0,0,.4);max-width:100%;max-height:100%;position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:200;border:none;padding:20px}
+.modal[open]{display:flex}
+.modal-box{background:#fff;border-radius:24px;padding:32px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.16)}
+.modal-close{width:100%;margin-top:20px;background:var(--gray-800);color:#fff;border:none;border-radius:12px;padding:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer}
+.modal-close:hover{background:#111827}
+/* Footer */
+footer{background:#fff;border-top:1px solid var(--gray-100);padding:40px 0}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.foot-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.foot-copy{font-size:.8rem;color:var(--gray-400)}
+.foot-socials{display:flex;gap:10px}
+.fsoc{width:36px;height:36px;border-radius:10px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--gray-500);transition:background .2s,color .2s,transform .2s}
+.fsoc:hover{background:#d1fae5;color:var(--green);transform:translateY(-2px)}
+@media(max-width:900px){.ag{grid-template-columns:1fr}.stats3{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.nav-links{display:none}.hbtn{display:flex}.section{padding:64px 0}.foot-inner{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><img src="./assets/mh.png" alt="MH"/>MIR HASNAIN</a>
+    <div class="nav-links">
+      <a href="index.html"   class="nav-a">Home</a>
+      <a href="about.html"   class="nav-a">About</a>
+      <a href="skills.html"  class="nav-a">Skills</a>
+      <a href="travel.html"  class="nav-a">Travel</a>
+      <a href="contact.html" class="nav-a nav-btn">Contact</a>
+    </div>
+    <button class="hbtn" id="menu-btn"><span class="hbar"></span><span class="hbar"></span><span class="hbar"></span></button>
+  </div>
+</nav>
+<div id="mobile-menu">
+  <a href="index.html" class="nav-a">Home</a>
+  <a href="about.html" class="nav-a">About</a>
+  <a href="skills.html" class="nav-a">Skills</a>
+  <a href="travel.html" class="nav-a">Travel</a>
+  <a href="contact.html" class="nav-a nav-btn" style="text-align:center">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-badge2"><i class="fa-solid fa-user" style="font-size:.75rem"></i> About Me</div>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:14px">Passionate Builder,<br/>Lifelong Learner</h1>
+    <p style="color:rgba(255,255,255,.85);font-size:1.05rem;font-weight:300;max-width:500px">Web Developer &amp; Freelancer from Dhaka — turning ideas into beautiful, responsive websites.</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="ag">
+      <div class="reveal">
+        <div style="position:relative">
+          <img src="https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?w=700&q=80" alt="Mir Hasnain" class="about-img"/>
+          <div class="about-bcard"><div class="n">10+</div><div class="l">Projects Completed</div></div>
+        </div>
+        <div class="stats3">
+          <div class="s3item" style="background:#f0fdf4;border:1px solid #bbf7d0"><div class="n" style="color:#10b981">5+</div><div class="l">Technologies</div></div>
+          <div class="s3item" style="background:#eff6ff;border:1px solid #bfdbfe"><div class="n" style="color:#3b82f6">10+</div><div class="l">Projects</div></div>
+          <div class="s3item" style="background:#fffbeb;border:1px solid #fde68a"><div class="n" style="color:#f59e0b">2021</div><div class="l">Started</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag reveal">Who I Am</div>
+        <h2 class="section-title reveal" style="margin-bottom:24px">Hello, I'm<br/><span class="grad-text">Mir Hasnain</span></h2>
+        <p class="ap reveal d1">I'm a passionate <span>Freelancer and Web Developer</span> from <span style="color:#10b981">Bhola, Bangladesh</span>, currently living in <span style="color:#3b82f6">Dhaka</span>. I love creating modern, responsive websites that help businesses build their online presence.</p>
+        <p class="ap reveal d2">My journey started with curiosity. Over time I began learning <span style="color:#e44d26">HTML</span>, <span style="color:#264de4">CSS</span>, <span style="color:#c9a800">JavaScript</span>, <span style="color:#06b6d4">Tailwind CSS</span>, and now I'm also exploring <span style="color:#00b4d8">React</span>.</p>
+        <p class="ap reveal d3">Apart from coding I enjoy <span style="color:#10b981">traveling and exploring nature</span>. Visiting beaches, hills and lakes gives me fresh inspiration and ideas.</p>
+        <p class="ap reveal d4">As a freelancer, my goal is high-quality websites that are visually attractive, functional and easy to use. <span>Good design</span> + <span style="color:#3b82f6">clean code</span> = the best user experience.</p>
+        <div class="chips reveal d5">
+          <button class="chip" onclick="openSkillModal('html')"        style="background:#fff4f0;color:#e44d26;border-color:#fecaca"><i class="fa-brands fa-html5"></i> HTML5</button>
+          <button class="chip" onclick="openSkillModal('css')"         style="background:#f4f6ff;color:#264de4;border-color:#bfdbfe"><i class="fa-brands fa-css3-alt"></i> CSS3</button>
+          <button class="chip" onclick="openSkillModal('tailwind')"    style="background:#f0fcff;color:#06b6d4;border-color:#a5f3fc"><i class="fa-solid fa-wind"></i> Tailwind</button>
+          <button class="chip" onclick="openSkillModal('js')"          style="background:#fffce0;color:#c9a800;border-color:#fde68a"><i class="fa-brands fa-js"></i> JavaScript</button>
+          <button class="chip" onclick="openSkillModal('react')"       style="background:#f0faff;color:#00b4d8;border-color:#bae6fd"><i class="fa-brands fa-react"></i> React</button>
+          <button class="chip" onclick="openSkillModal('freelancing')" style="background:#f0fdf4;color:#10b981;border-color:#a7f3d0"><i class="fa-solid fa-laptop-code"></i> Freelancing</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-tag reveal">Education</div>
+    <h2 class="section-title reveal" style="margin-bottom:40px">Academic Journey</h2>
+    <div class="edu-list">
+      <div class="edu-card reveal">
+        <div class="edu-dot" style="background:#10b981;box-shadow:0 0 0 4px #d1fae5"></div>
+        <div><div class="edu-title">Bachelor of Business Studies (BBS)</div><div class="edu-sub">National University, Dhaka</div><span class="edu-badge" style="background:#f0fdf4;color:#10b981;border:1px solid #a7f3d0">Currently Studying</span></div>
+      </div>
+      <div class="edu-card reveal d1">
+        <div class="edu-dot" style="background:#3b82f6;box-shadow:0 0 0 4px #dbeafe"></div>
+        <div><div class="edu-title">Higher Secondary Certificate (HSC)</div><div class="edu-sub">Hatimara College, Dhaka · 2023</div><span class="edu-badge" style="background:#eff6ff;color:#3b82f6;border:1px solid #bfdbfe">Completed</span></div>
+      </div>
+      <div class="edu-card reveal d2">
+        <div class="edu-dot" style="background:#f59e0b;box-shadow:0 0 0 4px #fef3c7"></div>
+        <div><div class="edu-title">Secondary School Certificate (SSC)</div><div class="edu-sub">Nizam Uddin High School, Bhola · 2021</div><span class="edu-badge" style="background:#fffbeb;color:#f59e0b;border:1px solid #fde68a">Completed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skill Modal -->
+<dialog id="skillModal" class="modal">
+  <div class="modal-box">
+    <div id="skillContent"></div>
+    <button class="modal-close" onclick="document.getElementById('skillModal').close()">Close</button>
+  </div>
+</dialog>
+
+<footer><div class="container"><div class="foot-inner">
+  <a href="index.html" class="foot-logo">MIR HASNAIN</a>
+  <span class="foot-copy">Freelancer · Web Developer · Traveler | © 2026 All Rights Reserved</span>
+  <div class="foot-socials">
+    <a href="https://www.facebook.com/hasnain.ahamed24" target="_blank" class="fsoc"><i class="fa-brands fa-facebook"></i></a>
+    <a href="https://www.instagram.com/hasnainahamed24" target="_blank" class="fsoc"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+</div></div></footer>
+<script src="./script/main.js"></script>
+</body>
+</html>
